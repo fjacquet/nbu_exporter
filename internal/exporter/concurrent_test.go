@@ -297,7 +297,8 @@ func TestCollectorCloseWithActiveCollect(t *testing.T) {
 
 	// Verify Close is blocked
 	select {
-	case <-closeDone:
+	case err := <-closeDone:
+		t.Logf("Close returned early: %v", err)
 		// Close completed but we expected it to wait
 		// This is acceptable if context times out
 	case <-time.After(50 * time.Millisecond):
